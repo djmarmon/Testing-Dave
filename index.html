@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leadership Connect</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f0ede8;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: #0f1e35;
+      display: flex;
+      align-items: center;
+      padding: 0 32px;
+      height: 60px;
+      gap: 32px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2.5px solid #4a9fd4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-icon::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4a9fd4;
+    }
+
+    .nav-logo span {
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-left: 16px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #a0aec0;
+      text-decoration: none;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    .nav-links .chevron {
+      font-size: 10px;
+      margin-top: 1px;
+    }
+
+    .nav-right {
+      margin-left: auto;
+      color: #a0aec0;
+      font-size: 15px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px 0;
+      position: relative;
+      background-image: radial-gradient(circle, #b0aaa0 1px, transparent 1px);
+      background-size: 22px 22px;
+      background-color: #f0ede8;
+    }
+
+    .hero-content {
+      max-width: 580px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      color: #8a8a8a;
+      font-size: 15px;
+      margin-bottom: 18px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-heading {
+      color: #1a4fba;
+      font-size: clamp(52px, 10vw, 72px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero-heading .underlined {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-heading .underlined::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 4px;
+      background: #9ba8d4;
+      border-radius: 2px;
+    }
+
+    .hero-sub {
+      color: #666;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-top: 24px;
+      margin-bottom: 40px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── SEARCH BAR ── */
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+      overflow: hidden;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .search-wrap input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      color: #333;
+      padding: 18px 20px;
+      background: transparent;
+    }
+
+    .search-wrap input::placeholder {
+      color: #aaa;
+    }
+
+    .search-btn {
+      background: #1a4fba;
+      border: none;
+      cursor: pointer;
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .search-btn:hover { background: #153fa0; }
+
+    .search-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── SLIDE DOTS ── */
+    .dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 28px;
+      margin-bottom: 60px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #c8c4bd;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .dot.active { background: #1a4fba; }
+
+    /* ── TRENDING ── */
+    .trending {
+      background: #e8e4de;
+      padding: 36px 24px 48px;
+      text-align: center;
+    }
+
+    .trending-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #8a8a8a;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .trending-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid;
+      background: #f4f1ec;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+
+    .pill:hover {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+    }
+
+    .pill.person  { border-color: #4a7fd4; color: #1a4fba; }
+    .pill.org     { border-color: #3aaa72; color: #1e7a50; }
+    .pill.hearing { border-color: #e07a30; color: #b05a10; }
+    .pill.bill    { border-color: #8a7abf; color: #4a3a8f; }
+
+    .pill svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-icon"></div>
+      <span>Leadership Connect</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Explore <span class="chevron">▾</span></a></li>
+    </ul>
+    <div class="nav-right">My Lists &amp; Alerts</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Personnel is policy. Policy changes daily.</p>
+      <h1 class="hero-heading">
+        Find the right<br>
+        <span class="underlined">person</span>.
+      </h1>
+      <p class="hero-sub">
+        500,000+ people, orgs, hearings, and legislation —
+        across federal, state, and Congress.
+      </p>
+
+      <div class="search-wrap">
+        <input type="text" placeholder="Search by agency, name, committee…" />
+        <button class="search-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRENDING -->
+  <section class="trending">
+    <p class="trending-label">Trending Now</p>
+    <div class="trending-pills">
+
+      <a href="#" class="pill person">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        Cecelia Purdy
+      </a>
+
+      <a href="#" class="pill org">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="10" rx="1"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Dept. of Defense
+      </a>
+
+      <a href="#" class="pill hearing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        SASC Readiness Subcommittee
+      </a>
+
+      <a href="#" class="pill bill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+          <line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/>
+        </svg>
+        S. 1042 — NDAA FY2025
+      </a>
+
+      <a href="#" class="pill person">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        Corey Blanda
+      </a>
+
+    </div>
+  </section>
+
+  <script>
+    // Clickable slide dots
+    document.querySelectorAll('.dot').forEach((dot, i, dots) => {
+      dot.addEventListener('click', () => {
+        dots.forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+      });
+    });
+
+    // Search on Enter
+    document.querySelector('input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.querySelector('.search-btn').click();
+    });
+
+    document.querySelector('.search-btn').addEventListener('click', () => {
+      const val = document.querySelector('input').value.trim();
+      if (val) alert(`Searching for: "${val}"`);
+    });
+  </script>
+
+</body>
+</html>
